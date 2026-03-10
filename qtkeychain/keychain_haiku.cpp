@@ -29,9 +29,9 @@ public:
 
 
 AutoApp::AutoApp()
-    : app(NULL)
+    : app(nullptr)
 {
-    if (be_app != NULL)
+    if (be_app)
         return;
 
     // no BApplication object, probably using QCoreApplication
@@ -86,7 +86,7 @@ void ReadPasswordJobPrivate::scheduledStart()
                                       q->key().toUtf8().constData(),
                                       false, password);
 
-    data = QByteArray(reinterpret_cast<const char*>(password.Data()), password.DataLength());
+    data = QByteArray(reinterpret_cast<const char*>(password.Data()));
 
     switch ( result ) {
     case B_OK:
@@ -184,4 +184,9 @@ void DeletePasswordJobPrivate::scheduledStart()
     }
 
     q->emitFinishedWithError( error, errorString );
+}
+
+bool QKeychain::isAvailable()
+{
+    return true;
 }

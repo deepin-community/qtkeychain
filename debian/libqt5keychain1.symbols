@@ -1,6 +1,7 @@
-# SymbolsHelper-Confirmed: 0.7.0 amd64
+# SymbolsHelper-Confirmed: 0.14.1 amd64
 libqt5keychain.so.1 libqt5keychain1 #MINVER#
-* Build-Depends-Package: qt5keychain-dev
+* Build-Depends-Package: qtkeychain-qt5-dev
+ _ZN9QKeychain11isAvailableEv@Base 0.14.1
  _ZN9QKeychain15ReadPasswordJob11qt_metacallEN11QMetaObject4CallEiPPv@Base 0.7.0
  _ZN9QKeychain15ReadPasswordJob11qt_metacastEPKc@Base 0.7.0
  _ZN9QKeychain15ReadPasswordJob16staticMetaObjectE@Base 0.7.0

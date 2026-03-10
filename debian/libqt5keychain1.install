@@ -1,2 +1,3 @@
-usr/lib/*/libqt5keychain.so.*
+usr/lib/*/libqt5keychain.so.0.*
+usr/lib/*/libqt5keychain.so.1
 usr/share/qt5keychain

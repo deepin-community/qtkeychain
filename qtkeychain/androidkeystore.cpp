@@ -4,7 +4,9 @@
 #include "private/qjni_p.h"
 #endif
 
+#if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
 #include <QAndroidJniEnvironment>
+#endif
 
 using namespace QKeychain;
 
@@ -55,7 +57,7 @@ using JNIObject = QAndroidJniObject;
 QByteArray fromArray(const jbyteArray array)
 {
     QAndroidJniEnvironment env;
-    jbyte *const bytes = env->GetByteArrayElements(array, Q_NULLPTR);
+    jbyte *const bytes = env->GetByteArrayElements(array, nullptr);
     const QByteArray result(reinterpret_cast<const char *>(bytes), env->GetArrayLength(array));
     env->ReleaseByteArrayElements(array, bytes, JNI_ABORT);
     return result;
@@ -113,7 +115,7 @@ bool KeyStore::containsAlias(const QString &alias) const
 
 bool KeyStore::deleteEntry(const QString &alias) const
 {
-    callMethod<void>("deleteEntry", "(Ljava/lang/String;)Z", fromString(alias).object());
+    callMethod<void>("deleteEntry", "(Ljava/lang/String;)V", fromString(alias).object());
     return handleExceptions();
 }
 
