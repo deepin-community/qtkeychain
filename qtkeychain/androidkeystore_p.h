@@ -10,7 +10,18 @@
 #ifndef QTKEYCHAIN_ANDROIDKEYSTORE_P_H
 #define QTKEYCHAIN_ANDROIDKEYSTORE_P_H
 
+#include <QtGlobal>
+
+#if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
 #include <QAndroidJniObject>
+#else
+#include <QJniObject>
+#include <QJniEnvironment>
+
+typedef QJniObject QAndroidJniObject;
+typedef QJniEnvironment QAndroidJniEnvironment;
+
+#endif
 
 namespace QKeychain {
 
@@ -236,8 +247,8 @@ public:
     bool containsAlias(const QString &alias) const;
     bool deleteEntry(const QString &alias) const;
     static KeyStore getInstance(const QString &type);
-    Entry getEntry(const QString &alias, const ProtectionParameter &param = Q_NULLPTR) const;
-    bool load(const LoadStoreParameter &param = Q_NULLPTR) const;
+    Entry getEntry(const QString &alias, const ProtectionParameter &param = nullptr) const;
+    bool load(const LoadStoreParameter &param = nullptr) const;
 };
 
 namespace interfaces {
